@@ -18,3 +18,9 @@ func (h *WebHandler) RenderLogin(c echo.Context) error {
 
 	return c.Render(http.StatusOK, "login", map[string]any{})
 }
+
+func (h *WebHandler) RenderDash(c echo.Context) error {
+	log.Printf("[%s] GET /dash", c.RealIP())
+
+	return c.Render(http.StatusOK, "dash", map[string]any{})
+}

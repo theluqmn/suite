@@ -5,7 +5,10 @@ import (
 	"database/sql"
 	"fmt"
 	"log"
+	"net/http"
 
+	"github.com/gorilla/sessions"
+	"github.com/labstack/echo/v4"
 	"golang.org/x/crypto/bcrypt"
 )
 
@@ -63,4 +66,19 @@ func Hash(input string) (string) {
 func CheckHash(hash, input string) bool {
 	err := bcrypt.CompareHashAndPassword([]byte(hash), []byte(input))
 	return err == nil
+}
+
+// session authentication
+func SessionAuthMiddleware(store *sessions.CookieStore) echo.MiddlewareFunc {
+	return func(next echo.HandlerFunc) echo.HandlerFunc {
+		return func(c echo.Context) error {
+			session, _ := store.Get(c.Request(), "biscuit")
+
+			if auth, ok := session.Values["authenticated"].(bool); !ok || !auth {
+				return c.Redirect(http.StatusSeeOther, "/suite/login")
+			}
+
+			return next(c)
+		}
+	}
 }

@@ -1,0 +1,32 @@
+{{define "dash"}}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        {{template "_head" .}}
+        <title>Suite Dashboard</title>
+    </head>
+
+    <body class="flex flex-col gap-4 bg-[rgb(9,9,11)] min-h-screen">
+        <header class="p-2 flex flex-row justify-between bg-black text-lg border-b border-[rgb(50,50,50)] items-center">
+            <div class="flex flex-row gap-4 items-center">
+                <p class="p-1 pr-4 text-white font-medium">Suite</p>
+
+                <a href="./dash" target="_self"
+                class="p-1 text-[rgb(200,200,200)] rounded-md hover:bg-[rgb(50,50,50)] duration-300">Overview</a>
+                <a href="./performance" target="_self"
+                class="p-1 text-[rgb(200,200,200)] rounded-md hover:bg-[rgb(50,50,50)] duration-300">Performance</a>
+                <a href="./processes" target="_self"
+                class="p-1 text-[rgb(200,200,200)] rounded-md hover:bg-[rgb(50,50,50)] duration-300">Processes</a>
+            </div>
+
+            <div class="flex flex-row gap-4">
+                <a href="https://github.com/theluqmn/suite" target="_blank"
+                class="p-1 text-[rgb(200,200,200)] rounded-md hover:bg-[rgb(50,50,50)] duration-300">Repository</a>
+    
+                <a href="./settings" target="_blank"
+                class="p-1 text-[rgb(200,200,200)] rounded-md hover:bg-[rgb(50,50,50)] duration-300">Settings</a>
+            </div>
+        </header>
+    </body>
+</html>
+{{end}}

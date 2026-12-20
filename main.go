@@ -86,6 +86,12 @@ func registerRoutes(e *echo.Echo, db *sql.DB, store *sessions.CookieStore) {
 
 	// some static stuff
 	route.Static("/api/static", "web/static")
+
+	// authentication required
+	private := route.Group("")
+	private.Use(services.SessionAuthMiddleware(store))
+
+	private.GET("/dash", webHandler.RenderDash)
 }
  
 // main server function
