@@ -1,2 +1,7 @@
 go.sum
 *.env
+*.sqlite
+database.sqlite-shm
+database.sqlite-wal
+.air.toml
+/tmp
