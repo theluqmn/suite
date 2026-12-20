@@ -42,7 +42,7 @@ func DatabaseNew(path string) (*sql.DB, error) {
 func DatabaseExec(db *sql.DB, query string) error {
 	_, err := db.Exec(query)
 	if err != nil {
-		log.Fatalf("error executing into database:%v", err)
+		log.Fatalf("error executing into database: %v", err)
 	}
 
 	return nil

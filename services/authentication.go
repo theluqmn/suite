@@ -11,7 +11,7 @@ import (
 
 // create a new user
 func UserCreate(db *sql.DB, username string, access int, password string) error {
-	q := fmt.Sprintf("INSERT OR INGORE INTO users (username, access, password) VALUES (%v, %v, %v);")
+	q := fmt.Sprintf("INSERT OR IGNORE INTO users (username, access, password) VALUES ('%v', %v, '%v')", username, access, Hash(password))
 	err := DatabaseExec(db, q)
 	if err != nil {
 		return err

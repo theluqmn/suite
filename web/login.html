@@ -6,8 +6,34 @@
         <title>Log into Suite</title>
     </head>
     
-    <body class="flex flex-col bg-white">
-        <h1>Log in</h1>
+    <body class="flex flex-col gap-4 bg-[rgb(9,9,11)] min-h-screen">
+        <header class="p-4 flex flex-row justify-between bg-black text-xl border-b border-[rgb(50,50,50)]">
+            <p class="text-white font-medium">Suite</p>
+            <a href="https://github.com/theluqmn/suite" target="_blank" class="text-white">GitHub</a>
+        </header>
+
+        <main class="flex flex-col gap-8 w-1/3 mx-auto">
+            <h1 class="p-4 text-white font-semibold text-4xl mx-auto">Log into Suite</h1>
+
+            <p class="text-[rgb(200,200,200)] mx-auto">Your identity needs to be verified in order to proceed.</p>
+    
+            <form action="/suite/login" method="post"
+            class="w-full mx-auto flex flex-col gap-4">
+                <div class="flex flex-col gap-2">
+                    <label class="text-white">Username</label>
+                    <input class="p-2 text-sm bg-[rgb(50,50,50)] text-white rounded-md"
+                    type="text" name="username" placeholder="admin">
+                </div>
+    
+                <div class="flex flex-col gap-2">
+                    <label class="text-white">Password</label>
+                    <input class="p-2 text-sm bg-[rgb(50,50,50)] text-white rounded-md"
+                    type="password" name="password" placeholder="123456">
+                </div>
+    
+                <button class="p-2 w-full text-sm text-black font-medium text-lg bg-white rounded-md hover:bg-[rgb(200,200,200)] duration-300" type="submit">Login</button>
+            </form>
+        </main>
     </body>
 </html>
 {{end}}

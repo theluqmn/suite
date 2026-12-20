@@ -9,6 +9,8 @@ import (
 	"log"
 	"net/http"
 	"database/sql"
+	"bufio"
+	"strings"
 
 	"main/handlers"
 	"main/services"
@@ -24,6 +26,40 @@ type Template struct { templates *template.Template }
 
 func (t *Template) Render(w io.Writer, name string, data any, c echo.Context) error {
 	return t.templates.ExecuteTemplate(w, name, data)
+}
+
+func setup() (username, password string) {
+	reader := bufio.NewReader(os.Stdin)
+
+	fmt.Print("\033[H\033[2J")
+	fmt.Println("Howdy! An admin needs to be set up first before Lattice can run.")
+	fmt.Println("Please enter the required credentials below:")
+
+	fmt.Print("\nUsername: ")
+	username, _ = reader.ReadString('\n')
+	username = strings.TrimSpace(username)
+
+	fmt.Print("\nPassword: ")
+	password, _ = reader.ReadString('\n')
+	password = strings.TrimSpace(password)
+
+	// confirm credentials
+	fmt.Println("\nConfirm your credentials?\nYou can change this later on the dashboard, dw :)")
+	fmt.Printf("Username: %s", username)
+	fmt.Printf("Password: %s", password)
+
+	fmt.Println("\nSuite will run after your confirmation")
+
+	fmt.Print("Confirm? (y/n): ")
+	confirm, _ := reader.ReadString('\n')
+	confirm = strings.TrimSpace(strings.ToLower(confirm))
+
+	if confirm != "y" {
+		setup()
+		return
+	}
+
+	return username, password
 }
 
 // register routes into echo before starting the server
@@ -67,6 +103,25 @@ func main() {
 		log.Fatalf("error initialising database: %v", err)
 	}
 	defer db.Close()
+
+	// run setup if no admin user
+	rows, err := db.Query("SELECT username FROM users WHERE access=1;")
+	if err != nil {
+		log.Fatalf("error checking for admins: %v", err)
+	}
+
+	hasAdmins := rows.Next()
+	rows.Close()
+
+	if !hasAdmins {
+		username, password := setup()
+		err := services.UserCreate(db, username, 1, password)
+		if err != nil {
+			log.Fatalf("error creating admin: %v", err)
+		}
+
+		log.Println("initial admin setup complete")
+	}
 	
 	// init echo server
 	e := echo.New()

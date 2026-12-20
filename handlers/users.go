@@ -41,5 +41,16 @@ func (h *UserHandler) UserAuthenticate(c echo.Context) error {
 		return c.Redirect(http.StatusSeeOther, "/suite")
 	}
 
-	return c.String(http.StatusUnauthorized, "invalid credentials")
+	html := `<!DOCTYPE html>
+	<html>
+	<head><meta charset="utf-8"></head>
+	<body>
+	<script>
+		alert("Invalid credentials");
+		window.history.back();
+	</script>
+	</body>
+	</html>`
+
+	return c.HTML(http.StatusUnauthorized, html)
 }
