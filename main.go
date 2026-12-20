@@ -6,6 +6,7 @@ import (
 	"html/template"
 	"io"
 	"log"
+	"net/http"
 
 	"github.com/labstack/echo/v4"
 )
@@ -19,6 +20,21 @@ func (t *Template) Render(w io.Writer, name string, data any, c echo.Context) er
 	return t.templates.ExecuteTemplate(w, name, data)
 }
 
+func registerRoutes(e *echo.Echo) {
+	route := e.Group("/suite")
+
+	// redirects
+	route.GET("/", func(c echo.Context) error {
+		return c.Redirect(http.StatusPermanentRedirect, "/suite/dash")
+	})
+
+	route.GET("", func(c echo.Context) error {
+		return c.Redirect(http.StatusPermanentRedirect, "/suite/dash")
+	})
+
+	route.Static("/api/static", "web/static")
+}
+ 
 // main server function
 func main() {
 	fmt.Print("\033[H\033[2J")
